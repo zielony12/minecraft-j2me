@@ -106,7 +106,5 @@ public class InputHandler {
 	public void toggle(int keyCode, boolean pressed) {
 		if(keyCode == GameCanvas.KEY_STAR)
 			menu.toggle(pressed);
-		if(keyCode == GameCanvas.KEY_POUND)
-			pause.toggle(pressed);
 	}
 }

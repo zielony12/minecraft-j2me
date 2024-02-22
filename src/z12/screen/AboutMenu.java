@@ -26,8 +26,8 @@ public class AboutMenu extends Menu {
 		Font.draw("For the 22'nd ludum", screen, 0 * 8 + 4, 5 * 8, Color.get(0, 333, 333, 333));
 		Font.draw("dare competition in", screen, 0 * 8 + 4, 6 * 8, Color.get(0, 333, 333, 333));
 		Font.draw("december 2011.", screen, 0 * 8 + 4, 7 * 8, Color.get(0, 333, 333, 333));
-		Font.draw("it is dedicated to", screen, 0 * 8 + 4, 9 * 8, Color.get(0, 333, 333, 333));
-		Font.draw("my father. <3", screen, 0 * 8 + 4, 10 * 8, Color.get(0, 333, 333, 333));
+		Font.draw("\"it is dedicated to", screen, 0 * 8 + 4, 9 * 8, Color.get(0, 333, 333, 333));
+		Font.draw("my father. <3\"", screen, 0 * 8 + 4, 10 * 8, Color.get(0, 333, 333, 333));
 		Font.draw("This game was", screen, 0 * 8 + 4, 12 * 8, Color.get(0, 555, 555, 555));
 		Font.draw("ported to the", screen, 0 * 8 + 4, 13 * 8, Color.get(0, 555, 555, 555));
 		Font.draw("J2ME platform", screen, 0 * 8 + 4, 14 * 8, Color.get(0, 555, 555, 555));
