@@ -1,0 +1,72 @@
+package z12.entity;
+
+import java.util.Vector;
+
+import z12.item.Item;
+import z12.item.ResourceItem;
+import z12.item.resource.Resource;
+
+public class Inventory {
+	public Vector items = new Vector();
+
+	public void add(Item item) {
+		add(items.size(), item);
+	}
+
+	public void add(int slot, Item item) {
+		if (item instanceof ResourceItem) {
+			ResourceItem toTake = (ResourceItem) item;
+			ResourceItem has = findResource(toTake.resource);
+			if (has == null) {
+				//items.add(slot, toTake);
+				//items.removeElement(items.elementAt(slot));
+				items.addElement(toTake);
+			} else {
+				has.count += toTake.count;
+			}
+		} else {
+			//items.add(slot, item);
+			//items.removeElement(items.elementAt(slot));
+			items.addElement(item);
+		}
+	}
+
+	private ResourceItem findResource(Resource resource) {
+		for (int i = 0; i < items.size(); i++) {
+			if (items.elementAt(i) instanceof ResourceItem) {
+				ResourceItem has = (ResourceItem) items.elementAt(i);
+				if (has.resource == resource) return has;
+			}
+		}
+		return null;
+	}
+
+	public boolean hasResources(Resource r, int count) {
+		ResourceItem ri = findResource(r);
+		if (ri == null) return false;
+		return ri.count >= count;
+	}
+
+	public boolean removeResource(Resource r, int count) {
+		ResourceItem ri = findResource(r);
+		if (ri == null) return false;
+		if (ri.count < count) return false;
+		ri.count -= count;
+		if (ri.count <= 0) items.removeElement(ri);
+		return true;
+	}
+
+	public int count(Item item) {
+		if (item instanceof ResourceItem) {
+			ResourceItem ri = findResource(((ResourceItem)item).resource);
+			if (ri!=null) return ri.count;
+		} else {
+			int count = 0;
+			for (int i=0; i<items.size(); i++) {
+				if (((Item) items.elementAt(i)).matches(item)) count++;
+			}
+			return count;
+		}
+		return 0;
+	}
+}

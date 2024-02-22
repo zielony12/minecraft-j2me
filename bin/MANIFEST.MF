@@ -1,0 +1,7 @@
+MIDlet-1: minicraft, minicraft.png, z12.GameMIDlet
+MIDlet-Icon: minicraft.png
+MIDlet-Name: minicraft
+MIDlet-Vendor: zielony12
+MIDlet-Version: 0.1.2b
+MicroEdition-Configuration: CLDC-1.1
+MicroEdition-Profile: MIDP-2.0
