@@ -1,2 +1,4 @@
 classes
 tmpclasses
+*.jar
+*.jad
